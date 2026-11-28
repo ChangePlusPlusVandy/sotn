@@ -27,6 +27,14 @@ class InquiryStatus(enum.StrEnum):
     CLOSED = "closed"
 
 
+# Statuses that mean staff have not contacted the submitter yet.
+AWAITING_CONTACT_STATUSES = (
+    InquiryStatus.NEW,
+    InquiryStatus.NEEDS_REVIEW,
+    InquiryStatus.ASSIGNED,
+)
+
+
 class SubmitterRelationship(enum.StrEnum):
     SELF = "self"
     GUARDIAN = "guardian"

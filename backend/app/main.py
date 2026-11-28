@@ -12,6 +12,7 @@ from app.routers import (
     locations,
     programs,
     resources,
+    stats,
 )
 
 app = FastAPI(title="SOTN Intake API")
@@ -33,6 +34,7 @@ app.include_router(resources.admin_router)
 
 app.include_router(programs.router)
 app.include_router(programs.admin_router)
+app.include_router(stats.admin_router)
 
 app.include_router(locations.router)
 
