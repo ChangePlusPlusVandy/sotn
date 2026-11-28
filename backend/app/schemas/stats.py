@@ -3,7 +3,7 @@ from datetime import date
 from pydantic import BaseModel
 
 from app.models.inquiry import InquiryRole, InquiryStatus
-from app.models.region import Region
+from app.models.location import Region
 
 
 class DayCount(BaseModel):

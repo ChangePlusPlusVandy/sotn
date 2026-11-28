@@ -2,7 +2,7 @@ from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 
 from app.models.inquiry import InquiryStatus
-from app.models.region import Region
+from app.models.location import Region
 from tests.test_inquiries import add_inquiry
 
 TN_TZ = ZoneInfo("America/Chicago")

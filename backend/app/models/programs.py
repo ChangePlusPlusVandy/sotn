@@ -7,7 +7,7 @@ from sqlalchemy.orm import Mapped, mapped_column
 
 from app.models.base import Base, str_enum
 from app.models.inquiry import InquiryRole
-from app.models.region import Region
+from app.models.location import Region
 
 
 class Program(Base):
