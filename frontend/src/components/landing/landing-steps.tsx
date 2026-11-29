@@ -1,13 +1,13 @@
 import type { ReactNode } from "react";
 
-export type Step = {
+export type LandingStep = {
   title: string;
   description: string;
   // Optional until the icon set is supplied; the red tile renders either way.
   icon?: ReactNode;
 };
 
-const Steps = ({ steps }: { steps: Step[] }) => {
+const LandingSteps = ({ steps }: { steps: LandingStep[] }) => {
   return (
     <ol className="flex flex-col gap-4 md:gap-8">
       {steps.map((step, index) => (
@@ -30,4 +30,4 @@ const Steps = ({ steps }: { steps: Step[] }) => {
   );
 };
 
-export default Steps;
+export default LandingSteps;

@@ -1,9 +1,9 @@
 import { ShieldCheck, Sparkles, Users } from "lucide-react";
 import Hero from "@/components/landing/hero";
 import SiteHeader from "@/components/landing/site-header";
-import Steps, { type Step } from "@/components/landing/steps";
+import LandingSteps, { type LandingStep } from "@/components/landing/landing-steps";
 
-const STEPS: Step[] = [
+const LANDING_STEPS: LandingStep[] = [
   {
     title: "Tell us about you",
     description: "About 5 minutes.",
@@ -37,7 +37,7 @@ const Home = () => {
           ctaLabel="Get started"
           ctaHref="/intake"
         />
-        <Steps steps={STEPS} />
+        <LandingSteps steps={LANDING_STEPS} />
       </main>
     </>
   );
