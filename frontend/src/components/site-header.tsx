@@ -10,8 +10,8 @@ export const SiteHeader = () => {
           <Image
             src="/train4life-logo.png"
             alt="Train4Life"
-            width={86}
-            height={34}
+            width={84}
+            height={24}
             priority
           />
           <span className="border-l border-line pl-3 text-[10px] leading-[15px] font-medium tracking-[1.9px] text-ink-muted uppercase">
