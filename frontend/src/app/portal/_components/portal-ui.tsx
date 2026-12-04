@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { demoProfile, type PortalProgram } from "../portal-data";
@@ -28,9 +29,14 @@ export function PortalShell({
       <aside className="flex shrink-0 flex-col justify-between gap-6 bg-[#eceadb] px-6 py-8 lg:w-[323px] lg:px-8 lg:py-12">
         <div className="flex flex-col gap-6">
           <div className="flex flex-col gap-2">
-            {/* TODO: replace this text with the exact SOTN logo from Figma before marking the PR ready. */}
-            <div className="flex h-20 w-[142px] items-center text-lg leading-5 font-bold" aria-label="Special Olympics Tennessee">
-              Special Olympics Tennessee
+            <div className="relative h-20 w-[142px]">
+              <Image
+                src="/portal/sotn-logo.png"
+                alt="Special Olympics Tennessee"
+                fill
+                sizes="142px"
+                className="object-contain"
+              />
             </div>
             <p className="text-2xl font-medium tracking-[-0.48px]">Resource Portal</p>
             <p className={mutedClass}>Your programs, materials, and next steps.</p>
