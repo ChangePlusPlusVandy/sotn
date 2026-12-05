@@ -5,7 +5,7 @@ import Link from "next/link";
 export const SiteHeader = () => {
   return (
     <header className="border-b border-line bg-white/60">
-      <div className="mx-auto flex max-w-[1152px] items-center justify-between px-6 py-4">
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
         <Link href="/" className="flex items-center gap-3">
           <Image
             src="/train4life-logo.png"
