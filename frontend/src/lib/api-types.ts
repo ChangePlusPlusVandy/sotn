@@ -314,6 +314,46 @@ export interface paths {
         patch: operations["update_program_admin_programs__program_id__patch"];
         trace?: never;
     };
+    "/admin/stats": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Admin Stats
+         * @description Dashboard counts for staff. No caching; live COUNT / GROUP BY queries.
+         */
+        get: operations["get_admin_stats_admin_stats_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/locations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Locations
+         * @description Regions and counties, so the intake form doesn't keep its own copy.
+         */
+        get: operations["get_locations_locations_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/health": {
         parameters: {
             query?: never;
@@ -345,6 +385,33 @@ export interface components {
          * @enum {string}
          */
         ActivityOutcome: "reached" | "left_message" | "no_response" | "wrong_contact";
+        /** AdminStats */
+        AdminStats: {
+            /** New Today */
+            new_today: number;
+            /** Awaiting Contact */
+            awaiting_contact: number;
+            /** Total */
+            total: number;
+            /** By Day */
+            by_day: components["schemas"]["DayCount"][];
+            /** By Role */
+            by_role: components["schemas"]["RoleCount"][];
+            /** By Region */
+            by_region: components["schemas"]["RegionCount"][];
+            /** By Status */
+            by_status: components["schemas"]["StatusCount"][];
+        };
+        /** DayCount */
+        DayCount: {
+            /**
+             * Date
+             * Format: date
+             */
+            date: string;
+            /** Count */
+            count: number;
+        };
         /**
          * FollowUpCreate
          * @description created_by_staff_id is set by the server; assignee defaults to the current staff member.
@@ -497,6 +564,11 @@ export interface components {
             contact_phone?: string | null;
             /** Zip Code */
             zip_code: string;
+            region: components["schemas"]["Region"];
+            /** County */
+            county?: string | null;
+            /** City */
+            city?: string | null;
             /**
              * Answers
              * @default {}
@@ -556,6 +628,11 @@ export interface components {
             contact_email: string | null;
             /** Contact Phone */
             contact_phone: string | null;
+            region: components["schemas"]["Region"] | null;
+            /** County */
+            county: string | null;
+            /** City */
+            city: string | null;
             /** Zip Code */
             zip_code: string;
             /** Answers */
@@ -600,6 +677,16 @@ export interface components {
             contact_phone?: string | null;
             /** Zip Code */
             zip_code?: string | null;
+        };
+        /**
+         * LocationOptions
+         * @description Choices for the intake form's location dropdowns.
+         */
+        LocationOptions: {
+            /** Regions */
+            regions: components["schemas"]["Region"][];
+            /** Counties */
+            counties: string[];
         };
         /** Page[FollowUpRead] */
         Page_FollowUpRead_: {
@@ -756,6 +843,12 @@ export interface components {
          * @enum {string}
          */
         Region: "east" | "middle" | "west";
+        /** RegionCount */
+        RegionCount: {
+            region: components["schemas"]["Region"] | null;
+            /** Count */
+            count: number;
+        };
         /** ResourceCreate */
         ResourceCreate: {
             /** Title */
@@ -823,6 +916,18 @@ export interface components {
             audiences?: components["schemas"]["InquiryRole"][] | null;
             /** Is Published */
             is_published?: boolean | null;
+        };
+        /** RoleCount */
+        RoleCount: {
+            role: components["schemas"]["InquiryRole"];
+            /** Count */
+            count: number;
+        };
+        /** StatusCount */
+        StatusCount: {
+            status: components["schemas"]["InquiryStatus"];
+            /** Count */
+            count: number;
         };
         /**
          * SubmitterRelationship
@@ -893,6 +998,8 @@ export interface operations {
                 q?: string | null;
                 page?: number;
                 page_size?: number;
+                region?: components["schemas"]["Region"] | null;
+                county?: string | null;
             };
             header?: never;
             path?: never;
@@ -1625,6 +1732,60 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_admin_stats_admin_stats_get: {
+        parameters: {
+            query?: {
+                /** @description Range start (inclusive). Defaults to end minus 29 days. */
+                start?: string | null;
+                /** @description Range end (inclusive). Defaults to today in America/Chicago. */
+                end?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminStats"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_locations_locations_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LocationOptions"];
                 };
             };
         };
