@@ -10,7 +10,7 @@ const TriagePage = async () => {
     <div className="flex flex-col gap-6">
       <div className="flex flex-col gap-2">
         <h1 className="text-4xl font-bold tracking-[-0.02em]">Intake triage</h1>
-        <p className="text-sm text-sotn-grey-dark">Review, route, and follow up on submitted intakes.</p>
+        <p className="text-sm text-sotn-grey-dark">Review new requests and route them to the right team.</p>
       </div>
       <TriageList inquiries={SAMPLE_INQUIRIES} />
     </div>

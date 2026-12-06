@@ -5,11 +5,11 @@ import { ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { IntakeTable } from "./intake-table";
 import {
-  ROLE_LABELS,
+  REGION_LABELS,
   STATUS_LABELS,
   type Inquiry,
-  type InquiryRole,
   type InquiryStatus,
+  type Region,
 } from "./inquiry-labels";
 
 const PAGE_SIZE = 12;
@@ -31,7 +31,7 @@ const FilterSelect = <T extends string>({
   onChange: (value: T | "") => void;
 }) => {
   return (
-    <label className="flex w-45 flex-col gap-2 text-sm text-sotn-grey-dark">
+    <label className="flex flex-1 flex-col gap-2 text-sm text-sotn-grey-dark">
       {label}
       <span className="relative">
         <select
@@ -55,7 +55,7 @@ const FilterSelect = <T extends string>({
 export const TriageList = ({ inquiries }: { inquiries: Inquiry[] }) => {
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState<InquiryStatus | "">("");
-  const [role, setRole] = useState<InquiryRole | "">("");
+  const [region, setRegion] = useState<Region | "">("");
   const [page, setPage] = useState(1);
 
   const filtered = useMemo(() => {
@@ -63,12 +63,12 @@ export const TriageList = ({ inquiries }: { inquiries: Inquiry[] }) => {
     return inquiries.filter(
       (inquiry) =>
         (!status || inquiry.status === status) &&
-        (!role || inquiry.role === role) &&
+        (!region || inquiry.region === region) &&
         (!term ||
           inquiry.contact_name.toLowerCase().includes(term) ||
           inquiry.contact_email?.toLowerCase().includes(term)),
     );
-  }, [inquiries, search, status, role]);
+  }, [inquiries, search, status, region]);
 
   const pageCount = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const start = (page - 1) * PAGE_SIZE;
@@ -101,12 +101,12 @@ export const TriageList = ({ inquiries }: { inquiries: Inquiry[] }) => {
           }}
         />
         <FilterSelect
-          label="User group"
-          value={role}
-          allLabel="All groups"
-          options={ROLE_LABELS}
+          label="Region"
+          value={region}
+          allLabel="All regions"
+          options={REGION_LABELS}
           onChange={(value) => {
-            setRole(value);
+            setRegion(value);
             setPage(1);
           }}
         />
@@ -121,22 +121,24 @@ export const TriageList = ({ inquiries }: { inquiries: Inquiry[] }) => {
             : "No intakes"}
         </p>
         <div className="flex gap-2">
-          <Button
-            variant="outline"
-            className="h-11 rounded-xl border-sotn-grey-light px-4 text-base"
-            disabled={page <= 1}
-            onClick={() => setPage(page - 1)}
-          >
-            ← Previous
-          </Button>
-          <Button
-            variant="outline"
-            className="h-11 rounded-xl border-sotn-grey-light px-4 text-base"
-            disabled={page >= pageCount}
-            onClick={() => setPage(page + 1)}
-          >
-            Next →
-          </Button>
+          {page > 1 && (
+            <Button
+              variant="outline"
+              className="h-11 rounded-xl border-sotn-grey-light px-4 text-base"
+              onClick={() => setPage(page - 1)}
+            >
+              ← Previous
+            </Button>
+          )}
+          {page < pageCount && (
+            <Button
+              variant="outline"
+              className="h-11 rounded-xl border-sotn-grey-light px-4 text-base"
+              onClick={() => setPage(page + 1)}
+            >
+              Next →
+            </Button>
+          )}
         </div>
       </div>
     </div>

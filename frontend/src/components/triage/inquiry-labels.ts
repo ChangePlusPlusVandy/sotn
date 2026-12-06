@@ -1,8 +1,10 @@
 import type { components } from "@/lib/api-types";
 
-export type Inquiry = components["schemas"]["InquiryRead"];
+// The API has no assignee on an inquiry yet, so only the sample data sets assignee_name.
+export type Inquiry = components["schemas"]["InquiryRead"] & { assignee_name?: string | null };
 export type InquiryStatus = components["schemas"]["InquiryStatus"];
 export type InquiryRole = components["schemas"]["InquiryRole"];
+export type Region = components["schemas"]["Region"];
 
 export const STATUS_LABELS: Record<InquiryStatus, string> = {
   new: "New",
@@ -18,4 +20,10 @@ export const ROLE_LABELS: Record<InquiryRole, string> = {
   volunteer: "Volunteer",
   partner: "Partner",
   donor: "Donor",
+};
+
+export const REGION_LABELS: Record<Region, string> = {
+  east: "East TN",
+  middle: "Middle TN",
+  west: "West TN",
 };
