@@ -260,6 +260,153 @@ LOCATIONS = {
     "38583": (Region.MIDDLE, "White", "Sparta"),
 }
 
+ALL_REGIONS = [Region.EAST, Region.MIDDLE, Region.WEST]
+
+PROGRAMS = [
+    {
+        "name": "Sports Programming",
+        "description": "Year-round training and competition in more than 20 Olympic-type sports.",
+        "audiences": [Role.ATHLETE],
+        "regions": ALL_REGIONS,
+        "contact_email": "sports@example.com",
+    },
+    {
+        "name": "Healthy Athletes Screenings",
+        "description": "Free health screenings in vision, hearing, dental and more at events.",
+        "audiences": [Role.ATHLETE],
+        "regions": ALL_REGIONS,
+        "contact_email": "health@example.com",
+    },
+    {
+        "name": "Train4Life",
+        "description": "Fitness and wellness sessions to build healthy habits between seasons.",
+        "audiences": [Role.ATHLETE],
+        "regions": [Region.MIDDLE, Region.EAST],
+        "contact_email": "fitness@example.com",
+    },
+    {
+        "name": "Inclusive Health Training",
+        "description": "Training for health professionals on caring for people with intellectual disabilities.",
+        "audiences": [Role.PARTNER, Role.VOLUNTEER],
+        "regions": ALL_REGIONS,
+        "contact_email": "health@example.com",
+    },
+    {
+        "name": "Unified Champion Schools",
+        "description": "Unified sports, inclusive youth leadership and whole-school engagement.",
+        "audiences": [Role.ATHLETE, Role.PARTNER],
+        "regions": ALL_REGIONS,
+        "contact_email": "schools@example.com",
+    },
+    {
+        "name": "Athlete Leadership",
+        "description": "Leadership, public speaking and governance roles for athletes.",
+        "audiences": [Role.ATHLETE],
+        "regions": [Region.MIDDLE],
+        "contact_email": "leadership@example.com",
+    },
+    {
+        "name": "Volunteer Engagement",
+        "description": "Event-day, ongoing and skilled volunteer roles across the state.",
+        "audiences": [Role.VOLUNTEER],
+        "regions": ALL_REGIONS,
+        "contact_email": "volunteer@example.com",
+    },
+    {
+        "name": "Coach Engagement",
+        "description": "Coach certification, training and placement with local programs.",
+        "audiences": [Role.VOLUNTEER],
+        "regions": ALL_REGIONS,
+        "contact_email": "coaches@example.com",
+    },
+    {
+        "name": "Sponsors & Corporate Partners",
+        "description": "Event sponsorship and corporate partnership opportunities.",
+        "audiences": [Role.DONOR, Role.PARTNER],
+        "regions": ALL_REGIONS,
+        "contact_email": "partners@example.com",
+    },
+    {
+        "name": "Donors",
+        "description": "One-time and recurring giving to support athletes statewide.",
+        "audiences": [Role.DONOR],
+        "regions": ALL_REGIONS,
+        "contact_email": "giving@example.com",
+    },
+    {
+        "name": "Vendors & Community Partners",
+        "description": "Venue, vendor and community organization partnerships.",
+        "audiences": [Role.PARTNER],
+        "regions": [Region.WEST],
+        "contact_email": "community@example.com",
+        "is_active": False,
+    },
+]
+
+RESOURCES = [
+    {
+        "title": "Getting started as an athlete",
+        "description": "What to expect at your first practice and how to register.",
+        "kind": Kind.PDF,
+        "url": "https://example.com/resources/athlete-getting-started.pdf",
+        "audiences": [Role.ATHLETE],
+        "is_published": True,
+    },
+    {
+        "title": "Athlete medical form",
+        "description": "Required before an athlete can train or compete.",
+        "kind": Kind.PDF,
+        "url": "https://example.com/resources/athlete-medical-form.pdf",
+        "audiences": [Role.ATHLETE],
+        "is_published": True,
+    },
+    {
+        "title": "What is Special Olympics Tennessee?",
+        "kind": Kind.VIDEO,
+        "url": "https://example.com/resources/about-sotn-video",
+        "audiences": [Role.ATHLETE, Role.VOLUNTEER, Role.PARTNER, Role.DONOR],
+        "is_published": True,
+    },
+    {
+        "title": "Volunteer orientation",
+        "description": "A short overview of volunteer roles and event-day expectations.",
+        "kind": Kind.VIDEO,
+        "url": "https://example.com/resources/volunteer-orientation-video",
+        "audiences": [Role.VOLUNTEER],
+        "is_published": True,
+    },
+    {
+        "title": "Protective Behaviors training",
+        "description": "Required training for all Class A volunteers.",
+        "kind": Kind.LINK,
+        "url": "https://example.com/resources/protective-behaviors",
+        "audiences": [Role.VOLUNTEER],
+        "is_published": True,
+    },
+    {
+        "title": "Partnership overview",
+        "kind": Kind.PDF,
+        "url": "https://example.com/resources/partnership-overview.pdf",
+        "audiences": [Role.PARTNER, Role.DONOR],
+        "is_published": True,
+    },
+    {
+        "title": "Ways to give",
+        "kind": Kind.LINK,
+        "url": "https://example.com/resources/ways-to-give",
+        "audiences": [Role.DONOR],
+        "is_published": True,
+    },
+    {
+        "title": "Coach certification guide (draft)",
+        "description": "Unpublished draft; should not appear on the public results page.",
+        "kind": Kind.PDF,
+        "url": "https://example.com/resources/coach-certification-draft.pdf",
+        "audiences": [Role.VOLUNTEER],
+        "is_published": False,
+    },
+]
+
 
 def inquiry_rows() -> list[dict]:
     rows = []
