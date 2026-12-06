@@ -1,15 +1,9 @@
+import Link from "next/link";
+import { formatDate } from "./format";
 import { REGION_LABELS, ROLE_LABELS, type Inquiry } from "./inquiry-labels";
 import { StatusBadge } from "./status-badge";
 
-// Fixed time zone so the server and browser render the same date.
-const dateFormat = new Intl.DateTimeFormat("en-US", {
-  month: "short",
-  day: "numeric",
-  year: "numeric",
-  timeZone: "America/Chicago",
-});
-
-const COLUMNS = ["Intake", "Status", "Assignee", "Submitted"];
+const COLUMNS = ["Intake", "Status", "Assignee", "Submitted", "Action"];
 
 export const IntakeRow = ({ inquiry }: { inquiry: Inquiry }) => {
   const group = [ROLE_LABELS[inquiry.role], inquiry.region && REGION_LABELS[inquiry.region]]
@@ -25,11 +19,13 @@ export const IntakeRow = ({ inquiry }: { inquiry: Inquiry }) => {
       <td className="px-4 py-2.5">
         <StatusBadge status={inquiry.status} />
       </td>
-      <td className="px-4 py-2.5">
-        {inquiry.assignee_name ?? <span className="text-sotn-grey-dark">Unassigned</span>}
-      </td>
-      <td className="px-4 py-2.5 whitespace-nowrap text-sotn-grey-dark">
-        {dateFormat.format(new Date(inquiry.created_at))}
+      {/* Inquiries have no assignee in the API yet. */}
+      <td className="px-4 py-2.5 text-sotn-grey-dark">Unassigned</td>
+      <td className="px-4 py-2.5 whitespace-nowrap text-sotn-grey-dark">{formatDate(inquiry.created_at)}</td>
+      <td className="px-4 py-2.5 whitespace-nowrap">
+        <Link href={`/admin/triage/${inquiry.id}`} className="text-sotn-grey-dark hover:text-foreground">
+          Open →
+        </Link>
       </td>
     </tr>
   );
