@@ -110,7 +110,7 @@ const InquiryDetailPage = async ({ params }: PageProps<"/admin/triage/[id]">) =>
         <StatusForm key={inquiry.status} inquiryId={inquiry.id} current={inquiry.status} />
       </DetailCard>
 
-      <div className="grid items-start gap-9 lg:grid-cols-2">
+      <div className="grid gap-9 lg:grid-cols-2">
         <DetailCard title="What to know">
           <dl className="grid grid-cols-[9.5rem_1fr] gap-x-2 gap-y-4">
             {whatToKnow(inquiry).map(([label, value]) => (
