@@ -5,9 +5,13 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  /* SOTN colors taken from the Figma designs (they have no named variables there). */
+  --color-brand: #c4161c;
+  --color-ink: #10121a;
+  --color-ink-muted: #595d69;
+  --color-line: #cccccc;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-brand: #c4161c;
   --font-sans: var(--font-sans);
   --font-mono: var(--font-geist-mono);
   --font-heading: var(--font-sans);
