@@ -24,7 +24,7 @@ from app.models import Inquiry, Program, Resource
 from app.models.base import Base
 from app.models.inquiry import InquiryRole as Role
 from app.models.inquiry import InquiryStatus as Status
-from app.models.programs import Region
+from app.models.location import Region
 from app.models.resource import ResourceKind as Kind
 from app.schemas.inquiry import InquiryCreate
 from app.schemas.programs import ProgramCreate
@@ -228,6 +228,96 @@ INQUIRIES = [
 
 FIRST_SUBMITTED = datetime(2026, 10, 19, 15, tzinfo=UTC)
 
+# ZIP code -> (region, county, city) for the sample inquiries
+LOCATIONS = {
+    "37013": (Region.MIDDLE, "Davidson", "Antioch"),
+    "37027": (Region.MIDDLE, "Williamson", "Brentwood"),
+    "37064": (Region.MIDDLE, "Williamson", "Franklin"),
+    "37067": (Region.MIDDLE, "Williamson", "Franklin"),
+    "37203": (Region.MIDDLE, "Davidson", "Nashville"),
+    "37211": (Region.MIDDLE, "Davidson", "Nashville"),
+    "37343": (Region.EAST, "Hamilton", "Hixson"),
+    "37402": (Region.EAST, "Hamilton", "Chattanooga"),
+    "37405": (Region.EAST, "Hamilton", "Chattanooga"),
+    "37411": (Region.EAST, "Hamilton", "Chattanooga"),
+    "37415": (Region.EAST, "Hamilton", "Chattanooga"),
+    "37421": (Region.EAST, "Hamilton", "Chattanooga"),
+    "37601": (Region.EAST, "Washington", "Johnson City"),
+    "37604": (Region.EAST, "Washington", "Johnson City"),
+    "37620": (Region.EAST, "Sullivan", "Bristol"),
+    "37902": (Region.EAST, "Knox", "Knoxville"),
+    "37917": (Region.EAST, "Knox", "Knoxville"),
+    "37919": (Region.EAST, "Knox", "Knoxville"),
+    "38016": (Region.WEST, "Shelby", "Cordova"),
+    "38103": (Region.WEST, "Shelby", "Memphis"),
+    "38117": (Region.WEST, "Shelby", "Memphis"),
+    "38134": (Region.WEST, "Shelby", "Memphis"),
+    "38301": (Region.WEST, "Madison", "Jackson"),
+    "38305": (Region.WEST, "Madison", "Jackson"),
+    "38501": (Region.MIDDLE, "Putnam", "Cookeville"),
+    "38506": (Region.MIDDLE, "Putnam", "Cookeville"),
+    "38555": (Region.EAST, "Cumberland", "Crossville"),
+    "38583": (Region.MIDDLE, "White", "Sparta"),
+}
+
+# Answer choices, using the keys and values the public intake form sends.
+TIMELINES = ["immediately", "30_days", "3_months", "exploring"]
+INVOLVED = ["no", "yes", "unsure"]
+INTERESTS = [
+    ["sports_competition", "health_screenings"],
+    ["training"],
+    ["fitness", "events"],
+    ["athlete_leadership", "sports_competition", "training"],
+    ["events"],
+]
+ACCESSIBILITY_NEEDS = [
+    "Prefers written instructions and needs help with paperwork.",
+    None,
+    "Uses a wheelchair; needs step-free venues.",
+    None,
+    None,
+    "Needs an ASL interpreter at events.",
+]
+SPORTS = [
+    ["bowling"],
+    ["basketball", "track_and_field"],
+    ["swimming"],
+    ["soccer", "flag_football"],
+    ["bocce", "tennis"],
+]
+LOOKING_FOR = ["both", "training", "competition"]
+FREQUENCIES = ["weekly", "monthly", "seasonal"]
+COMPETITION_LEVELS = ["local", "regional", "state", "national"]
+
+
+def pick(choices: list, index: int):
+    """Cycle through the choices so each sample inquiry gets a different mix."""
+    return choices[index % len(choices)]
+
+
+def sample_answers(index: int, role: Role, email: str | None) -> dict:
+    answers = {
+        "who_for": "someone_else" if index % 4 == 3 else "me",
+        "timeline": pick(TIMELINES, index),
+        "currently_involved": pick(INVOLVED, index),
+        "interests": pick(INTERESTS, index),
+        "participated_before": "yes" if index % 3 == 0 else "no",
+        "accessibility_needs": pick(ACCESSIBILITY_NEEDS, index),
+        "preferred_contact_method": "email" if email else "phone",
+        "consent": True,
+    }
+    if role == Role.ATHLETE:
+        answers["athlete"] = {
+            "age": 12 + index,
+            "disability": "not_sure" if index % 5 == 4 else "yes",
+            "sports": pick(SPORTS, index),
+            "looking_for": pick(LOOKING_FOR, index),
+            "frequency": pick(FREQUENCIES, index),
+            "competition_level": pick(COMPETITION_LEVELS, index),
+        }
+    return answers
+
+
 ALL_REGIONS = [Region.EAST, Region.MIDDLE, Region.WEST]
 
 PROGRAMS = [
@@ -379,12 +469,17 @@ RESOURCES = [
 def inquiry_rows() -> list[dict]:
     rows = []
     for index, (name, role, status, zip_code, email, phone) in enumerate(INQUIRIES):
+        region, county, city = LOCATIONS[zip_code]
         body = InquiryCreate(
             role=role,
             contact_name=name,
             contact_email=email,
             contact_phone=phone,
             zip_code=zip_code,
+            region=region,
+            county=county,
+            city=city,
+            answers=sample_answers(index, role, email),
         )
         submitted = FIRST_SUBMITTED - timedelta(days=index)
         rows.append(

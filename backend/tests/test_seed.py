@@ -26,6 +26,14 @@ def test_seed_adds_every_sample_row(db):
     assert count(db, Resource) == len(RESOURCES)
 
 
+def test_seeded_inquiries_have_location_and_answers(db):
+    seed(db)
+    for inquiry in db.scalars(select(Inquiry)):
+        assert inquiry.region and inquiry.county and inquiry.city
+        assert inquiry.answers["timeline"]
+        assert ("athlete" in inquiry.answers) == (inquiry.role == "athlete")
+
+
 def test_rerun_skips_existing_rows_and_keeps_edits(db):
     seed(db)
     inquiry = db.scalars(
