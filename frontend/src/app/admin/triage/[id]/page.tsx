@@ -42,9 +42,16 @@ const answerLabel = (key: string) => {
 const answerValue = (value: unknown): string => {
   if (typeof value === "boolean") return value ? "Yes" : "No";
   if (Array.isArray(value)) return value.map(answerValue).join(", ");
-  if (value !== null && typeof value === "object") return JSON.stringify(value);
   return String(value);
 };
+
+// Nested groups (e.g. the athlete questions) are listed as their own rows.
+const answerRows = (answers: Record<string, unknown>): [string, string][] =>
+  Object.entries(answers).flatMap(([key, value]): [string, string][] => {
+    if (value === null || value === undefined || value === "") return [];
+    if (typeof value === "object" && !Array.isArray(value)) return answerRows(value as Record<string, unknown>);
+    return [[answerLabel(key), answerValue(value)]];
+  });
 
 const whatToKnow = (inquiry: Inquiry): [string, string][] => {
   const place = [inquiry.city, inquiry.county].filter(Boolean).join(" / ");
@@ -55,14 +62,11 @@ const whatToKnow = (inquiry: Inquiry): [string, string][] => {
     .filter(Boolean)
     .join(" ");
 
-  const rows: [string, string][] = [
+  return [
     ["Location", [place, inquiry.zip_code].filter(Boolean).join(" · ")],
     ["Submitted by", submittedBy],
+    ...answerRows(inquiry.answers),
   ];
-  for (const [key, value] of Object.entries(inquiry.answers)) {
-    if (value !== null && value !== "") rows.push([answerLabel(key), answerValue(value)]);
-  }
-  return rows;
 };
 
 const InquiryDetailPage = async ({ params }: PageProps<"/admin/triage/[id]">) => {
@@ -113,8 +117,8 @@ const InquiryDetailPage = async ({ params }: PageProps<"/admin/triage/[id]">) =>
       <div className="grid gap-9 lg:grid-cols-2">
         <DetailCard title="What to know">
           <dl className="grid grid-cols-[9.5rem_1fr] gap-x-2 gap-y-4">
-            {whatToKnow(inquiry).map(([label, value]) => (
-              <div key={label} className="contents">
+            {whatToKnow(inquiry).map(([label, value], index) => (
+              <div key={index} className="contents">
                 <dt className="text-sm leading-5 text-sotn-grey-dark">{label}</dt>
                 <dd className="leading-5 break-words">{value}</dd>
               </div>
